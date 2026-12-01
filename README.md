@@ -1,4 +1,5 @@
 # spando-fe
+
 ## Pacchetti `@vitalegi/*`
 
 I pacchetti condivisi (vue-kit) arrivano da GitHub Packages. Il `.npmrc` del progetto indica solo il registry: il
