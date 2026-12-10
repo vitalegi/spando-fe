@@ -11,3 +11,7 @@ token sta nella configurazione utente, perché pnpm 12 ignora le credenziali con
   `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}`, più `permissions: packages: read` nella workflow.
 
 Dettagli nel README di `vitalegi/vue-kit`.
+
+## Sviluppo
+
+Vedi [`CLAUDE.md`](CLAUDE.md) per i comandi e [`docs/`](docs/README.md) per rotte, store e flusso offline.
