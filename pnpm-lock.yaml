@@ -15,8 +15,8 @@ importers:
         specifier: ^0.1.1
         version: 0.1.1
       '@vitalegi/auth-cognito':
-        specifier: ^0.1.1
-        version: 0.1.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue-router@5.7.0(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.4.0)(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0))(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^1.0.0
+        version: 1.0.0(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue-router@5.7.0(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.4.0)(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0))(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
       pinia:
         specifier: ^4.0.2
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
@@ -1107,8 +1107,8 @@ packages:
   '@vitalegi/api-client@0.1.1':
     resolution: {integrity: sha512-CNs30v7jLgbG6FPKZXrrynXyXl4RlKSB4Q86rDhiN/FSWiv5UWm827InHqlxIcTIm2tm6MkfvG/pTwfnx7c38g==, tarball: https://npm.pkg.github.com/download/@vitalegi/api-client/0.1.1/088444c8b1518d186e9a1359d68eb8321d2c45c1}
 
-  '@vitalegi/auth-cognito@0.1.1':
-    resolution: {integrity: sha512-+s4gKR6QbFtB20blg63keZTdWyPZ2D+wK8K5EcGvgeEwFy4cfFsF8Z4zHJSAxi8nvF4pgqrdUUtwDCisWhoYhw==, tarball: https://npm.pkg.github.com/download/@vitalegi/auth-cognito/0.1.1/e54edb7077c80e395a2b80563450732503394655}
+  '@vitalegi/auth-cognito@1.0.0':
+    resolution: {integrity: sha512-aTmEtHAO9zsh0efhLGhTPSuOI9lkklkP/oM/7EKNzqdTn8ayuwj33XQd/SC7sj64PhL4RSbl/nJrKRH75pPvQg==, tarball: https://npm.pkg.github.com/download/@vitalegi/auth-cognito/1.0.0/09b969488c5b73d11ddbabff1a42cdf9a87bdb06}
     peerDependencies:
       pinia: ^3.0.0 || ^4.0.0
       vue: ^3.5.0
@@ -1912,8 +1912,8 @@ packages:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
 
-  lib0@0.2.120:
-    resolution: {integrity: sha512-/a2eRImR8sZbmMVKe2we1/KukDQkuPyPf8yol6epvCu2PH6hurjcRI3mdGFFAi0uGoRJGyns99JquZgxwW1tQg==}
+  lib0@0.2.121:
+    resolution: {integrity: sha512-w86wgI9XTeaTaqkl7SRAKE18in8zsPsYXmAEZZddCNj2LiqPk8x76w8ukr6Y4SroVdPJ35Bq2JqG+rJW3GR+tQ==}
     engines: {node: '>=16'}
     hasBin: true
 
@@ -3820,7 +3820,7 @@ snapshots:
 
   '@tiptap/y-tiptap@3.3.2(prosemirror-model@1.25.13)(prosemirror-state@1.4.4)(prosemirror-view@1.44.3)(y-protocols@1.0.7(yjs@13.6.33))(yjs@13.6.33)':
     dependencies:
-      lib0: 0.2.120
+      lib0: 0.2.121
       prosemirror-model: 1.25.13
       prosemirror-state: 1.4.4
       prosemirror-transform: 1.12.8
@@ -3999,7 +3999,7 @@ snapshots:
 
   '@vitalegi/api-client@0.1.1': {}
 
-  '@vitalegi/auth-cognito@0.1.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue-router@5.7.0(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.4.0)(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0))(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))':
+  '@vitalegi/auth-cognito@1.0.0(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue-router@5.7.0(@vue/compiler-sfc@3.5.47)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(rolldown@1.4.0)(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0))(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@vitalegi/api-client': 0.1.1
       pinia: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
@@ -4787,7 +4787,7 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
-  lib0@0.2.120:
+  lib0@0.2.121:
     dependencies:
       isomorphic.js: 0.2.5
 
@@ -5679,11 +5679,11 @@ snapshots:
 
   y-protocols@1.0.7(yjs@13.6.33):
     dependencies:
-      lib0: 0.2.120
+      lib0: 0.2.121
       yjs: 13.6.33
 
   yjs@13.6.33:
     dependencies:
-      lib0: 0.2.120
+      lib0: 0.2.121
 
   yocto-queue@0.1.0: {}
