@@ -25,7 +25,7 @@ async function logout() {
   <UApp>
     <OfflineBanner />
     <header class="bar">
-      <span class="brand">Spando</span>
+      <RouterLink to="/" class="brand" data-testid="brand">Spando</RouterLink>
       <UButton
         v-if="auth.isAuthenticated"
         icon="i-lucide-log-out"
@@ -54,5 +54,6 @@ async function logout() {
 .brand {
   font-weight: 700;
   color: var(--ui-primary);
+  text-decoration: none;
 }
 </style>

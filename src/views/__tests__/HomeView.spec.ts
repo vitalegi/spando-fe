@@ -75,3 +75,45 @@ describe('HomeView', () => {
     expect(wrapper.get('[data-testid="month-title"]').text()).not.toBe(before)
   })
 })
+
+describe('HomeView swipe', () => {
+  async function drag(wrapper: ReturnType<typeof mountHome>['wrapper'], dx: number, dy = 0) {
+    const area = wrapper.get('[data-testid="calendar-area"]')
+    await area.trigger('touchstart', { touches: [{ clientX: 200, clientY: 300 }] })
+    await area.trigger('touchend', { changedTouches: [{ clientX: 200 + dx, clientY: 300 + dy }] })
+  }
+
+  it('given the calendar when swiping left then the next month is shown', async () => {
+    // given
+    const { wrapper } = mountHome(true)
+    const before = wrapper.get('[data-testid="month-title"]').text()
+    await wrapper.get('[data-testid="next-month"]').trigger('click')
+    const next = wrapper.get('[data-testid="month-title"]').text()
+    await wrapper.get('[data-testid="prev-month"]').trigger('click')
+    // when
+    await drag(wrapper, -120)
+    // then
+    expect(before).not.toBe(next)
+    expect(wrapper.get('[data-testid="month-title"]').text()).toBe(next)
+  })
+
+  it('given the calendar when swiping right then the previous month is shown', async () => {
+    // given
+    const { wrapper } = mountHome(true)
+    const before = wrapper.get('[data-testid="month-title"]').text()
+    // when
+    await drag(wrapper, 120)
+    // then
+    expect(wrapper.get('[data-testid="month-title"]').text()).not.toBe(before)
+  })
+
+  it('given the calendar when dragging vertically then the month does not change', async () => {
+    // given
+    const { wrapper } = mountHome(true)
+    const before = wrapper.get('[data-testid="month-title"]').text()
+    // when
+    await drag(wrapper, -60, 150)
+    // then
+    expect(wrapper.get('[data-testid="month-title"]').text()).toBe(before)
+  })
+})

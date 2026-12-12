@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import MonthCalendar from '@/components/MonthCalendar.vue'
 import { expandPeriods } from '@/cycle/calendar'
 import { today as todayIso } from '@/cycle/dates'
+import { swipeDirection } from '@/swipe'
 import { activeLength, cycleLength } from '@/cycle/estimate'
 import { useAuthStore } from '@/stores/auth'
 import { useCycleStore } from '@/stores/cycle'
@@ -39,6 +40,23 @@ function shift(delta: number) {
   month.value = date.getUTCMonth()
 }
 
+// Swipe sul calendario: a sinistra mese successivo, a destra precedente
+let touchStart: { x: number; y: number } | null = null
+
+function onTouchStart(event: TouchEvent) {
+  const touch = event.touches[0]
+  touchStart = touch ? { x: touch.clientX, y: touch.clientY } : null
+}
+
+function onTouchEnd(event: TouchEvent) {
+  const touch = event.changedTouches[0]
+  if (!touchStart || !touch) return
+  const direction = swipeDirection(touch.clientX - touchStart.x, touch.clientY - touchStart.y)
+  touchStart = null
+  if (direction === 'next') shift(1)
+  else if (direction === 'previous') shift(-1)
+}
+
 onMounted(() => cycle.restore())
 </script>
 
@@ -62,14 +80,21 @@ onMounted(() => cycle.restore())
           @click="shift(1)"
         />
       </header>
-      <MonthCalendar
-        :year="year"
-        :month="month"
-        :marked="marked"
-        :estimated="estimatedDays"
-        :today="today"
-        @toggle="cycle.toggle"
-      />
+      <div
+        class="calendar-area"
+        data-testid="calendar-area"
+        @touchstart.passive="onTouchStart"
+        @touchend.passive="onTouchEnd"
+      >
+        <MonthCalendar
+          :year="year"
+          :month="month"
+          :marked="marked"
+          :estimated="estimatedDays"
+          :today="today"
+          @toggle="cycle.toggle"
+        />
+      </div>
       <p v-if="nextLabel" class="summary" data-testid="next-estimate">
         Prossimo inizio stimato: <strong>{{ nextLabel }}</strong> · ciclo di
         {{ cycleLength(cycle.periods) }} giorni, {{ activeLength(cycle.periods) }} di durata
@@ -111,6 +136,11 @@ onMounted(() => cycle.restore())
 .month {
   font-size: 1.25rem;
   text-transform: capitalize;
+}
+
+.calendar-area {
+  /* lo scorrimento verticale resta del browser, quello orizzontale e' lo swipe */
+  touch-action: pan-y;
 }
 
 .summary {

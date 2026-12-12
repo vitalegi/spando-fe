@@ -27,7 +27,16 @@ onMounted(async () => {
 
 <template>
   <section class="centered" data-testid="callback-view">
-    <p v-if="error" role="alert">{{ error }}</p>
+    <div v-if="error" class="failed">
+      <p role="alert">{{ error }}</p>
+      <UButton
+        label="Riprova: clicca qui per accedere di nuovo"
+        icon="i-lucide-log-in"
+        data-testid="retry-login"
+        @click="auth.login()"
+      />
+      <RouterLink to="/" class="home-link" data-testid="back-home">Torna alla home</RouterLink>
+    </div>
     <p v-else>Accesso in corso…</p>
   </section>
 </template>
@@ -37,5 +46,18 @@ onMounted(async () => {
   display: flex;
   justify-content: center;
   padding-top: 4rem;
+}
+
+.failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.home-link {
+  color: var(--ui-primary);
+  text-decoration: underline;
 }
 </style>
