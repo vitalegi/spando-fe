@@ -2,6 +2,11 @@
 @import '@nuxt/ui';
 
 @layer base {
+  /* controlli nativi e barre di scorrimento scuri nel tema scuro (la classe e' su <html>, vedi public/color-mode.js) */
+  html.dark {
+    color-scheme: dark;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -17,6 +22,7 @@
       sans-serif;
     -webkit-tap-highlight-color: transparent;
     color: var(--ui-text);
+    background: var(--ui-bg);
   }
 
   #app {
