@@ -15,8 +15,8 @@ declare module 'vue' {
     OfflineBanner: typeof import('./src/components/offline/OfflineBanner.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
-    UApp: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.2_383bd55d915ab911bde45c2af9a94320/node_modules/@nuxt/ui/dist/runtime/components/App.vue')['default']
-    UButton: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.2_383bd55d915ab911bde45c2af9a94320/node_modules/@nuxt/ui/dist/runtime/components/Button.vue')['default']
-    UIcon: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.2_383bd55d915ab911bde45c2af9a94320/node_modules/@nuxt/ui/dist/runtime/vue/components/Icon.vue')['default']
+    UApp: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.2_c70c67b0d0f3d69e40fe29a9960f8626/node_modules/@nuxt/ui/dist/runtime/components/App.vue')['default']
+    UButton: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.2_c70c67b0d0f3d69e40fe29a9960f8626/node_modules/@nuxt/ui/dist/runtime/components/Button.vue')['default']
+    UIcon: typeof import('./node_modules/.pnpm/@nuxt+ui@4.13.2_c70c67b0d0f3d69e40fe29a9960f8626/node_modules/@nuxt/ui/dist/runtime/vue/components/Icon.vue')['default']
   }
 }
