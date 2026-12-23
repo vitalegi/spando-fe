@@ -11,7 +11,7 @@
 FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 
 # Stessa versione di pnpm della CI (campo packageManager di package.json, letto da pnpm/action-setup)
-RUN npm install -g pnpm@10.28.0
+RUN npm install -g pnpm@10.34.10
 
 WORKDIR /app
 
